@@ -1,0 +1,52 @@
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  &.stock-vide {
+    opacity: 0.6;
+    background: #f8fafc;
+    border-style: dashed;
+    
+    h3 { text-decoration: line-through; }
+  }
+
+  h3 { margin-top: 0; color: #0f172a; }
+  
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .price { font-size: 1.4rem; font-weight: 800; margin: 1rem 0; }
+
+  button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover:not(:disabled) { background: #1d4ed8; }
+    &:disabled { background: #94a3b8; cursor: not-allowed; }
+  }
+}

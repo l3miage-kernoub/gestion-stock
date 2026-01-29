@@ -1,0 +1,20 @@
+<div class="card" [ngClass]="{ 'stock-vide': data().stock === 0 }">
+  
+  <h3>{{ data().nom }}</h3>
+  <p>Catégorie : {{ data().categorie }}</p>
+
+  <p>Prix : {{ data().prix | currency:'EUR' }}</p>
+
+  @if (data().stock > 0) {
+    <p>En stock : {{ data().stock }}</p>
+  } @else {
+    <p style="color: red;">Rupture de stock</p>
+  }
+
+  <button 
+    (click)="vendre()" 
+    [disabled]="data().stock === 0">
+    Vendre
+  </button>
+
+</div>
